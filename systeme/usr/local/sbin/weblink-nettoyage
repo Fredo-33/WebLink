@@ -17,8 +17,14 @@ rm -rf /opt/weblink/.next/cache /opt/weblink/.next.old /root/.npm/_cacache /opt/
 rm -f /opt/weblink/WebLink.*.tar.gz
 echo " - Nettoyage cache paquets"
 apt-get clean
+echo " - Suppression identité Vpn ( assistance à redemander apres le flash )"
+systemctl disable --now weblink-vpn-enrolement.timer >/dev/null 2>&1
+systemctl disable --now wg-quick@wg0 >/dev/null 2>&1
+rm -f /etc/wireguard/wg0.conf
+rm -f /etc/weblinkVpn/state.json /etc/weblinkVpn/nodeid /etc/weblinkVpn/private.key
 echo " - Réinitialisation identifiant machine"
 truncate -s 0 /etc/machine-id
+[ -L /var/lib/dbus/machine-id ] || rm -f /var/lib/dbus/machine-id
 echo " - Effacement historique"
 > /root/.bash_history
 sync

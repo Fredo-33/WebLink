@@ -17,6 +17,12 @@ module.exports.get = function get() {
   )
 }
 
+module.exports.gains = async function gains() {
+  const current = ini.decode(await readFile(path.join(dir, 'svxlink.cfg'), 'utf8'))
+  const lire = v => Math.round(Number(v) || 0)
+  return { gainRx: lire(current.Rx1 && current.Rx1.PREAMP), gainTx: lire(current.Tx1 && current.Tx1.PREAMP) }
+}
+
 module.exports.patch = async function patch(values) {
   const file = path.join(dir, 'config.json')
   const conf = JSON.parse(await readFile(file, 'utf8'))
@@ -75,6 +81,10 @@ module.exports.set = async function set(config) {
       }
 
       if (current.Rx1) current.Rx1.SQL_DET = config.sql_det
+
+      const gain = v => Math.min(20, Math.max(-20, Math.round(Number(v) || 0)))
+      if (current.Rx1 && config.gainRx !== undefined) current.Rx1.PREAMP = gain(config.gainRx)
+      if (current.Tx1 && config.gainTx !== undefined) current.Tx1.PREAMP = gain(config.gainTx)
 
       if (current.SimplexLogic) current.SimplexLogic.REPORT_CTCSS = config.ctcss_fq
       if (current.Rx1) current.Rx1.CTCSS_FQ = config.ctcss_fq

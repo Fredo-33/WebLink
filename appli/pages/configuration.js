@@ -7,6 +7,8 @@ import { Notif } from '../lib/notif';
 import io from 'socket.io-client';
 import { useTheme, ThemeToggle, ThemeContext } from '../lib/themeContext'
 import WebTerminal from '../lib/webTerminal'
+import ExpertPanel from '../lib/expertPanel'
+import SonPanel from '../lib/sonPanel'
 import dynamic from 'next/dynamic'
 import Router from 'next/router'
 
@@ -34,7 +36,7 @@ const TIMEZONES = [
   { value: 'Pacific/Tahiti', label: 'Polynésie française' },
 ];
 
-const IMMEDIATE_KEYS = ['ledEnabled', 'timezone'];
+const IMMEDIATE_KEYS = ['ledEnabled', 'timezone', 'son_boost', 'son_micro', 'son_sortie'];
 
 const WPS_RUNNING = ['wps-wait', 'wps-cred', 'connecting'];
 
@@ -1048,6 +1050,8 @@ class Configuration extends React.Component {
 
         <WebTerminal />
 
+        <ExpertPanel />
+
         {this.state.showMap && ReactDOM.createPortal(
           <div className="overlay">
             <div className="popup" style={{ maxWidth: '642px', width: '95%', padding: '0px 28px' }}>
@@ -1689,7 +1693,7 @@ class Configuration extends React.Component {
                     <input placeholder="---.----" type="text" className={`fieldInput ${!validateFreq(value('rx_qrg')) ? 'invalidInput' : ''}`} name="rx_qrg" value={value('rx_qrg')} onChange={this.handleChange} />
                   </div>
 
-                  <button  type="button" onClick={this.copyRxToTx} className="copyBtn" title="Copie vers TX"> ➔ </button>
+                  <button  type="button" onClick={this.copyRxToTx} className="copyBtn" title="Copie vers Tx"> ➔ </button>
 
                   <div className="fieldGroup" style={{ flex: 1 }}>
                     <label className="fieldLabel">Tx</label>
@@ -1715,11 +1719,11 @@ class Configuration extends React.Component {
                   </div>
 
                   <div className="toneCenter">
-                    <select name="tone_mode" className="toneModeSelect" value={isDcsMode ? 'Dcs' : 'Ctcss'} onChange={this.handleToneMode} title="Type de tonalité">
+                    <select name="tone_mode" className="toneModeSelect" value={isDcsMode ? 'Dcs' : 'Ctcss'} onChange={this.handleToneMode} title="Type tonalité">
                       <option value="Ctcss">Ctcss</option>
                       <option value="Dcs">Dcs</option>
                     </select>
-                    <button type="button" onClick={this.copyRxCtcssToTx} className="copyBtn" title="Copie vers TX" style={{ margin: '2px 0' }}>➔</button>
+                    <button type="button" onClick={this.copyRxCtcssToTx} className="copyBtn" title="Copie vers Tx" style={{ margin: '2px 0' }}>➔</button>
                   </div>
 
                   <div className="fieldGroup" style={{ flex: 1 }}>
@@ -1783,6 +1787,8 @@ class Configuration extends React.Component {
                   </div>
                 </div>
               </div>
+
+              <SonPanel mobile={false} valeurs={{ son_boost: this.state.son_boost, son_micro: this.state.son_micro, son_sortie: this.state.son_sortie, gainRx: this.state.gainRx, gainTx: this.state.gainTx }} changer={v => this.setState(v)} />
 
             </div>
 

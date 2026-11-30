@@ -17,6 +17,8 @@ const net = require('net')
 const { getTimeSync } = require('./lib/timeSync')
 const { createReflectorWatcher } = require('./lib/reflectorStatus')
 const { construireDiag } = require('./lib/diagnostic')
+const son = require('./lib/son')
+const expertConf = require('./lib/expertConf')
 const app = next({})
 const handle = app.getRequestHandler()
 const path = require('path')
@@ -420,6 +422,8 @@ app
 
 		publishAvahiService()
 
+		son.demarrer()
+
 		const server = express()
 
 		server.setMaxListeners(22)
@@ -500,9 +504,9 @@ app
 		})
 
 		server.get('/api/configuration', (req, res, next) => {
-			Promise.all([config.get(), api.getTimezone()])
-				.then(([conf, timezone]) => {
-					res.json({ ...conf, timezone })
+			Promise.all([config.get(), api.getTimezone(), config.gains().catch(() => ({}))])
+				.then(([conf, timezone, gains]) => {
+					res.json({ ...conf, ...gains, timezone })
 				})
 				.catch(next)
 		})
@@ -969,6 +973,10 @@ app
     		res.json({ enabled: isActive });
   		});
 		});
+
+		son.routes(server)
+
+		expertConf.routes(server, restart)
 
 		server.get('/api/log', (req, res) => {
 			const AllowedLogPaths = [

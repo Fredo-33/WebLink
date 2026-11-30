@@ -6,6 +6,19 @@ Les images se téléchargent sur **https://pmr.websdrbordeaux.fr/telechargements
 
 ---
 
+## 6T14 · 28/11/2026
+
+### Corrections
+
+- Assistance Vpn : bug identifications
+
+### Améliorations
+
+- Réglages son directement sur la page config
+- Edition du .cfg via bouton "expert" sur la page config
+
+---
+
 ## 6T12 · 20/11/2026
 
 ### Corrections

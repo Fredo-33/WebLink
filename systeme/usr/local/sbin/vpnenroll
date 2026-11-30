@@ -234,6 +234,7 @@ do_poll() {
 			;;
 		pending) ;;
 		revoked|blocked)
+			stop_polling
 			exit 0
 			;;
 		*) stop_polling; exit 0 ;;
@@ -251,7 +252,7 @@ do_poll() {
 	pub=$(pubkey)
 	ST_CHECK=$(date +%s)
 
-	resp=$(curl -sS --max-time 20 --retry 1 -w '\n%{http_code}' \
+	resp=$(curl -sS --max-time 20 -w '\n%{http_code}' \
 		-X POST "$ENROLL_URL/enroll" \
 		-H 'Content-Type: application/json' \
 		-d "$(jq -nc \
@@ -285,7 +286,6 @@ do_poll() {
 				save_state
 				write_wg_conf
 				apply_mode
-				stop_polling
 			else
 				save_state
 			fi

@@ -8,6 +8,7 @@ import io from 'socket.io-client';
 import { useTheme, ThemeToggle, ThemeContext } from '../lib/themeContext'
 import dynamic from 'next/dynamic'
 import Router from 'next/router'
+import SonPanel from '../lib/sonPanel'
 
 const MapPicker = dynamic(() => import('../lib/map'), {
   ssr: false,
@@ -33,7 +34,7 @@ const TIMEZONES = [
   { value: 'Pacific/Tahiti', label: 'Polynésie française' },
 ];
 
-const IMMEDIATE_KEYS = ['ledEnabled', 'timezone'];
+const IMMEDIATE_KEYS = ['ledEnabled', 'timezone', 'son_boost', 'son_micro', 'son_sortie'];
 
 const WPS_RUNNING = ['wps-wait', 'wps-cred', 'connecting'];
 
@@ -1648,7 +1649,7 @@ class Configuration extends React.Component {
                     <input placeholder="---.----" type="text" inputMode="decimal" className={`fieldInput ${!validateFreq(value('rx_qrg')) ? 'invalidInput' : ''}`} name="rx_qrg" value={value('rx_qrg')} onChange={this.handleChange} />
                   </div>
 
-                  <button  type="button" onClick={this.copyRxToTx} className="copyBtn" title="Copie vers TX"> ➔ </button>
+                  <button  type="button" onClick={this.copyRxToTx} className="copyBtn" title="Copie vers Tx"> ➔ </button>
 
                   <div className="fieldGroup" style={{ flex: 1 }}>
                     <label className="fieldLabel">Tx</label>
@@ -1678,7 +1679,7 @@ class Configuration extends React.Component {
                       <option value="Ctcss">Ctcss</option>
                       <option value="Dcs">Dcs</option>
                     </select>
-                    <button type="button" onClick={this.copyRxCtcssToTx} className="copyBtn" title="Copie vers TX" style={{ margin: '2px 0' }}>➔</button>
+                    <button type="button" onClick={this.copyRxCtcssToTx} className="copyBtn" title="Copie vers Tx" style={{ margin: '2px 0' }}>➔</button>
                   </div>
 
                   <div className="fieldGroup" style={{ flex: 1 }}>
@@ -1742,6 +1743,8 @@ class Configuration extends React.Component {
                   </div>
                 </div>
               </div>
+
+              <SonPanel mobile={true} valeurs={{ son_boost: this.state.son_boost, son_micro: this.state.son_micro, son_sortie: this.state.son_sortie, gainRx: this.state.gainRx, gainTx: this.state.gainTx }} changer={v => this.setState(v)} />
 
             </div>
 
